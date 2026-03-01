@@ -1,0 +1,603 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		63F2B52D2F53F9F400C9BBBD /* SecureBankApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F2B52C2F53F9F400C9BBBD /* SecureBankApp.swift */; };
+		63F2B52F2F53F9F400C9BBBD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F2B52E2F53F9F400C9BBBD /* ContentView.swift */; };
+		63F2B5312F53F9F700C9BBBD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 63F2B5302F53F9F700C9BBBD /* Assets.xcassets */; };
+		63F2B5342F53F9F700C9BBBD /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 63F2B5332F53F9F700C9BBBD /* Preview Assets.xcassets */; };
+		63F2B5362F53F9F700C9BBBD /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F2B5352F53F9F700C9BBBD /* Persistence.swift */; };
+		63F2B5392F53F9F700C9BBBD /* SecureBank.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 63F2B5372F53F9F700C9BBBD /* SecureBank.xcdatamodeld */; };
+		63F2B5432F53F9F800C9BBBD /* SecureBankTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F2B5422F53F9F800C9BBBD /* SecureBankTests.swift */; };
+		63F2B54D2F53F9F800C9BBBD /* SecureBankUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F2B54C2F53F9F800C9BBBD /* SecureBankUITests.swift */; };
+		63F2B54F2F53F9F800C9BBBD /* SecureBankUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F2B54E2F53F9F800C9BBBD /* SecureBankUITestsLaunchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		63F2B53F2F53F9F800C9BBBD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 63F2B5212F53F9F400C9BBBD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 63F2B5282F53F9F400C9BBBD;
+			remoteInfo = SecureBank;
+		};
+		63F2B5492F53F9F800C9BBBD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 63F2B5212F53F9F400C9BBBD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 63F2B5282F53F9F400C9BBBD;
+			remoteInfo = SecureBank;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		63F2B5292F53F9F400C9BBBD /* SecureBank.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SecureBank.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		63F2B52C2F53F9F400C9BBBD /* SecureBankApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureBankApp.swift; sourceTree = "<group>"; };
+		63F2B52E2F53F9F400C9BBBD /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		63F2B5302F53F9F700C9BBBD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		63F2B5332F53F9F700C9BBBD /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		63F2B5352F53F9F700C9BBBD /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		63F2B5382F53F9F700C9BBBD /* SecureBank.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = SecureBank.xcdatamodel; sourceTree = "<group>"; };
+		63F2B53E2F53F9F800C9BBBD /* SecureBankTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SecureBankTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		63F2B5422F53F9F800C9BBBD /* SecureBankTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureBankTests.swift; sourceTree = "<group>"; };
+		63F2B5482F53F9F800C9BBBD /* SecureBankUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SecureBankUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		63F2B54C2F53F9F800C9BBBD /* SecureBankUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureBankUITests.swift; sourceTree = "<group>"; };
+		63F2B54E2F53F9F800C9BBBD /* SecureBankUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureBankUITestsLaunchTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		63F2B5262F53F9F400C9BBBD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63F2B53B2F53F9F800C9BBBD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63F2B5452F53F9F800C9BBBD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		63F2B5202F53F9F400C9BBBD = {
+			isa = PBXGroup;
+			children = (
+				63F2B52B2F53F9F400C9BBBD /* SecureBank */,
+				63F2B5412F53F9F800C9BBBD /* SecureBankTests */,
+				63F2B54B2F53F9F800C9BBBD /* SecureBankUITests */,
+				63F2B52A2F53F9F400C9BBBD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		63F2B52A2F53F9F400C9BBBD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				63F2B5292F53F9F400C9BBBD /* SecureBank.app */,
+				63F2B53E2F53F9F800C9BBBD /* SecureBankTests.xctest */,
+				63F2B5482F53F9F800C9BBBD /* SecureBankUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		63F2B52B2F53F9F400C9BBBD /* SecureBank */ = {
+			isa = PBXGroup;
+			children = (
+				63F2B52C2F53F9F400C9BBBD /* SecureBankApp.swift */,
+				63F2B52E2F53F9F400C9BBBD /* ContentView.swift */,
+				63F2B5302F53F9F700C9BBBD /* Assets.xcassets */,
+				63F2B5352F53F9F700C9BBBD /* Persistence.swift */,
+				63F2B5372F53F9F700C9BBBD /* SecureBank.xcdatamodeld */,
+				63F2B5322F53F9F700C9BBBD /* Preview Content */,
+			);
+			path = SecureBank;
+			sourceTree = "<group>";
+		};
+		63F2B5322F53F9F700C9BBBD /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				63F2B5332F53F9F700C9BBBD /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		63F2B5412F53F9F800C9BBBD /* SecureBankTests */ = {
+			isa = PBXGroup;
+			children = (
+				63F2B5422F53F9F800C9BBBD /* SecureBankTests.swift */,
+			);
+			path = SecureBankTests;
+			sourceTree = "<group>";
+		};
+		63F2B54B2F53F9F800C9BBBD /* SecureBankUITests */ = {
+			isa = PBXGroup;
+			children = (
+				63F2B54C2F53F9F800C9BBBD /* SecureBankUITests.swift */,
+				63F2B54E2F53F9F800C9BBBD /* SecureBankUITestsLaunchTests.swift */,
+			);
+			path = SecureBankUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		63F2B5282F53F9F400C9BBBD /* SecureBank */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 63F2B5522F53F9F800C9BBBD /* Build configuration list for PBXNativeTarget "SecureBank" */;
+			buildPhases = (
+				63F2B5252F53F9F400C9BBBD /* Sources */,
+				63F2B5262F53F9F400C9BBBD /* Frameworks */,
+				63F2B5272F53F9F400C9BBBD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SecureBank;
+			productName = SecureBank;
+			productReference = 63F2B5292F53F9F400C9BBBD /* SecureBank.app */;
+			productType = "com.apple.product-type.application";
+		};
+		63F2B53D2F53F9F800C9BBBD /* SecureBankTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 63F2B5552F53F9F800C9BBBD /* Build configuration list for PBXNativeTarget "SecureBankTests" */;
+			buildPhases = (
+				63F2B53A2F53F9F800C9BBBD /* Sources */,
+				63F2B53B2F53F9F800C9BBBD /* Frameworks */,
+				63F2B53C2F53F9F800C9BBBD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				63F2B5402F53F9F800C9BBBD /* PBXTargetDependency */,
+			);
+			name = SecureBankTests;
+			productName = SecureBankTests;
+			productReference = 63F2B53E2F53F9F800C9BBBD /* SecureBankTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		63F2B5472F53F9F800C9BBBD /* SecureBankUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 63F2B5582F53F9F800C9BBBD /* Build configuration list for PBXNativeTarget "SecureBankUITests" */;
+			buildPhases = (
+				63F2B5442F53F9F800C9BBBD /* Sources */,
+				63F2B5452F53F9F800C9BBBD /* Frameworks */,
+				63F2B5462F53F9F800C9BBBD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				63F2B54A2F53F9F800C9BBBD /* PBXTargetDependency */,
+			);
+			name = SecureBankUITests;
+			productName = SecureBankUITests;
+			productReference = 63F2B5482F53F9F800C9BBBD /* SecureBankUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		63F2B5212F53F9F400C9BBBD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1400;
+				LastUpgradeCheck = 1400;
+				TargetAttributes = {
+					63F2B5282F53F9F400C9BBBD = {
+						CreatedOnToolsVersion = 14.0.1;
+					};
+					63F2B53D2F53F9F800C9BBBD = {
+						CreatedOnToolsVersion = 14.0.1;
+						TestTargetID = 63F2B5282F53F9F400C9BBBD;
+					};
+					63F2B5472F53F9F800C9BBBD = {
+						CreatedOnToolsVersion = 14.0.1;
+						TestTargetID = 63F2B5282F53F9F400C9BBBD;
+					};
+				};
+			};
+			buildConfigurationList = 63F2B5242F53F9F400C9BBBD /* Build configuration list for PBXProject "SecureBank" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 63F2B5202F53F9F400C9BBBD;
+			productRefGroup = 63F2B52A2F53F9F400C9BBBD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				63F2B5282F53F9F400C9BBBD /* SecureBank */,
+				63F2B53D2F53F9F800C9BBBD /* SecureBankTests */,
+				63F2B5472F53F9F800C9BBBD /* SecureBankUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		63F2B5272F53F9F400C9BBBD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63F2B5342F53F9F700C9BBBD /* Preview Assets.xcassets in Resources */,
+				63F2B5312F53F9F700C9BBBD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63F2B53C2F53F9F800C9BBBD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63F2B5462F53F9F800C9BBBD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		63F2B5252F53F9F400C9BBBD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63F2B5362F53F9F700C9BBBD /* Persistence.swift in Sources */,
+				63F2B52F2F53F9F400C9BBBD /* ContentView.swift in Sources */,
+				63F2B5392F53F9F700C9BBBD /* SecureBank.xcdatamodeld in Sources */,
+				63F2B52D2F53F9F400C9BBBD /* SecureBankApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63F2B53A2F53F9F800C9BBBD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63F2B5432F53F9F800C9BBBD /* SecureBankTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63F2B5442F53F9F800C9BBBD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63F2B54D2F53F9F800C9BBBD /* SecureBankUITests.swift in Sources */,
+				63F2B54F2F53F9F800C9BBBD /* SecureBankUITestsLaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		63F2B5402F53F9F800C9BBBD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 63F2B5282F53F9F400C9BBBD /* SecureBank */;
+			targetProxy = 63F2B53F2F53F9F800C9BBBD /* PBXContainerItemProxy */;
+		};
+		63F2B54A2F53F9F800C9BBBD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 63F2B5282F53F9F400C9BBBD /* SecureBank */;
+			targetProxy = 63F2B5492F53F9F800C9BBBD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		63F2B5502F53F9F800C9BBBD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		63F2B5512F53F9F800C9BBBD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		63F2B5532F53F9F800C9BBBD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"SecureBank/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilson.SecureBank;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		63F2B5542F53F9F800C9BBBD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"SecureBank/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilson.SecureBank;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		63F2B5562F53F9F800C9BBBD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilson.SecureBankTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SecureBank.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SecureBank";
+			};
+			name = Debug;
+		};
+		63F2B5572F53F9F800C9BBBD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilson.SecureBankTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SecureBank.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SecureBank";
+			};
+			name = Release;
+		};
+		63F2B5592F53F9F800C9BBBD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilson.SecureBankUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SecureBank;
+			};
+			name = Debug;
+		};
+		63F2B55A2F53F9F800C9BBBD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wilson.SecureBankUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SecureBank;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		63F2B5242F53F9F400C9BBBD /* Build configuration list for PBXProject "SecureBank" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63F2B5502F53F9F800C9BBBD /* Debug */,
+				63F2B5512F53F9F800C9BBBD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		63F2B5522F53F9F800C9BBBD /* Build configuration list for PBXNativeTarget "SecureBank" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63F2B5532F53F9F800C9BBBD /* Debug */,
+				63F2B5542F53F9F800C9BBBD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		63F2B5552F53F9F800C9BBBD /* Build configuration list for PBXNativeTarget "SecureBankTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63F2B5562F53F9F800C9BBBD /* Debug */,
+				63F2B5572F53F9F800C9BBBD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		63F2B5582F53F9F800C9BBBD /* Build configuration list for PBXNativeTarget "SecureBankUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63F2B5592F53F9F800C9BBBD /* Debug */,
+				63F2B55A2F53F9F800C9BBBD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		63F2B5372F53F9F700C9BBBD /* SecureBank.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				63F2B5382F53F9F700C9BBBD /* SecureBank.xcdatamodel */,
+			);
+			currentVersion = 63F2B5382F53F9F700C9BBBD /* SecureBank.xcdatamodel */;
+			path = SecureBank.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = 63F2B5212F53F9F400C9BBBD /* Project object */;
+}
