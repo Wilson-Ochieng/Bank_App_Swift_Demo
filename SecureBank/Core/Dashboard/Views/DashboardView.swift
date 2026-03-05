@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+
 struct DashboardView: View {
     @State private var selectedTab = 0
     @EnvironmentObject var authService: AuthenticationService
@@ -24,22 +25,16 @@ struct DashboardView: View {
                 }
                 .tag(1)
             
-            MpesaView()  // New M-Pesa tab
+            MpesaView()
                 .tabItem {
                     Label("M-Pesa", systemImage: "simcard.2.fill")
                 }
                 .tag(2)
             
-            TransfersView()
-                .tabItem {
-                    Label("Transfer", systemImage: "arrow.left.arrow.right")
-                }
+           
                 .tag(3)
             
-            ProfileView()
-                .tabItem {
-                    Label("Profile", systemImage: "person.fill")
-                }
+           
                 .tag(4)
         }
         .accentColor(.blue)

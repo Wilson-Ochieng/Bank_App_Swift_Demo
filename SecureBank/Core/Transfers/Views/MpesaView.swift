@@ -68,6 +68,7 @@ struct MpesaView: View {
                     .padding(.horizontal)
                     
                     // Selected Action Form
+                    // Selected Action Form
                     VStack(alignment: .leading, spacing: 20) {
                         switch viewModel.selectedAction {
                         case .send:
@@ -78,6 +79,10 @@ struct MpesaView: View {
                             PaybillForm(viewModel: viewModel)
                         case .status:
                             TransactionStatusForm(viewModel: viewModel)
+                        case .buyGoods:
+                            BuyGoodsForm(viewModel: viewModel)
+                        case .statement:
+                            MiniStatementForm(viewModel: viewModel)
                         case .none:
                             EmptyView()
                         }
@@ -106,6 +111,7 @@ struct MpesaView: View {
                 Text(viewModel.alertMessage)
             }
             .task {
+                await viewModel.loadUserAccounts()
                 await viewModel.loadRecentTransactions()
             }
         }
@@ -152,6 +158,7 @@ struct SendToMpesaForm: View {
                 .font(.headline)
             
             Picker("From Account", selection: $viewModel.selectedAccountId) {
+                Text("Select an account").tag(String?.none)
                 ForEach(viewModel.accounts) { account in
                     Text("\(account.type.rawValue) •••• \(account.lastFour)")
                         .tag(account.id as String?)
@@ -179,6 +186,17 @@ struct SendToMpesaForm: View {
                 icon: "note.text"
             )
             
+            if let selectedAccount = viewModel.selectedAccount {
+                HStack {
+                    Text("Available Balance:")
+                        .font(.caption)
+                    Text("KES \(selectedAccount.balance, specifier: "%.2f")")
+                        .font(.caption)
+                        .fontWeight(.bold)
+                        .foregroundColor(selectedAccount.balance >= viewModel.amount ? .green : .red)
+                }
+            }
+            
             CustomButton(
                 title: "Send KES \(viewModel.amountString)",
                 action: {
@@ -202,6 +220,7 @@ struct WithdrawToMpesaForm: View {
                 .font(.headline)
             
             Picker("From Account", selection: $viewModel.selectedAccountId) {
+                Text("Select an account").tag(String?.none)
                 ForEach(viewModel.accounts) { account in
                     Text("\(account.type.rawValue) •••• \(account.lastFour) - KES \(account.balance, specifier: "%.2f")")
                         .tag(account.id as String?)
@@ -257,6 +276,7 @@ struct PaybillForm: View {
                 .font(.headline)
             
             Picker("From Account", selection: $viewModel.selectedAccountId) {
+                Text("Select an account").tag(String?.none)
                 ForEach(viewModel.accounts) { account in
                     Text("\(account.type.rawValue) •••• \(account.lastFour)")
                         .tag(account.id as String?)
@@ -284,6 +304,17 @@ struct PaybillForm: View {
                 icon: "banknote.fill",
                 keyboardType: .decimalPad
             )
+            
+            if let selectedAccount = viewModel.selectedAccount {
+                HStack {
+                    Text("Available Balance:")
+                        .font(.caption)
+                    Text("KES \(selectedAccount.balance, specifier: "%.2f")")
+                        .font(.caption)
+                        .fontWeight(.bold)
+                        .foregroundColor(selectedAccount.balance >= viewModel.amount ? .green : .red)
+                }
+            }
             
             CustomButton(
                 title: "Pay KES \(viewModel.amountString)",
@@ -327,6 +358,131 @@ struct TransactionStatusForm: View {
     }
 }
 
+// MARK: - Buy Goods Form (Till Number)
+struct BuyGoodsForm: View {
+    @ObservedObject var viewModel: MpesaViewModel
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 15) {
+            Text("Buy Goods (Till Number)")
+                .font(.headline)
+            
+            Picker("From Account", selection: $viewModel.selectedAccountId) {
+                Text("Select an account").tag(String?.none)
+                ForEach(viewModel.accounts) { account in
+                    Text("\(account.type.rawValue) •••• \(account.lastFour)")
+                        .tag(account.id as String?)
+                }
+            }
+            .pickerStyle(MenuPickerStyle())
+            
+            CustomTextField(
+                placeholder: "Till Number",
+                text: $viewModel.tillNumber,
+                icon: "cart.fill",
+                keyboardType: .numberPad
+            )
+            
+            CustomTextField(
+                placeholder: "Amount (KES)",
+                text: $viewModel.amountString,
+                icon: "banknote.fill",
+                keyboardType: .decimalPad
+            )
+            
+            if let selectedAccount = viewModel.selectedAccount {
+                HStack {
+                    Text("Available Balance:")
+                        .font(.caption)
+                    Text("KES \(selectedAccount.balance, specifier: "%.2f")")
+                        .font(.caption)
+                        .fontWeight(.bold)
+                        .foregroundColor(selectedAccount.balance >= viewModel.amount ? .green : .red)
+                }
+            }
+            
+            CustomButton(
+                title: "Pay KES \(viewModel.amountString)",
+                action: {
+                    Task {
+                        await viewModel.buyGoods()
+                    }
+                },
+                isLoading: viewModel.isProcessing,
+                isDisabled: !viewModel.isBuyGoodsValid
+            )
+        }
+    }
+}
+
+// MARK: - Mini Statement Form
+struct MiniStatementForm: View {
+    @ObservedObject var viewModel: MpesaViewModel
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 15) {
+            Text("Mini Statement")
+                .font(.headline)
+            
+            if viewModel.recentTransactions.isEmpty {
+                HStack {
+                    Spacer()
+                    VStack(spacing: 10) {
+                        Image(systemName: "clock")
+                            .font(.largeTitle)
+                            .foregroundColor(.gray)
+                        Text("No transactions found")
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                    }
+                    Spacer()
+                }
+                .padding()
+            } else {
+                ForEach(viewModel.recentTransactions.prefix(5)) { transaction in
+                    HStack {
+                        Image(systemName: transaction.type == .deposit ? "arrow.down.circle.fill" : "arrow.up.circle.fill")
+                            .foregroundColor(transaction.type == .deposit ? .green : .red)
+                        
+                        VStack(alignment: .leading) {
+                            Text(transaction.description)
+                                .font(.subheadline)
+                            Text(transaction.reference)
+                                .font(.caption2)
+                                .foregroundColor(.gray)
+                        }
+                        
+                        Spacer()
+                        
+                        VStack(alignment: .trailing) {
+                            Text("KES \(transaction.amount, specifier: "%.2f")")
+                                .font(.subheadline)
+                                .fontWeight(.semibold)
+                            Text(transaction.status.rawValue.capitalized)
+                                .font(.caption2)
+                                .foregroundColor(statusColor(transaction.status))
+                        }
+                    }
+                    .padding(.vertical, 4)
+                    
+                    if transaction.id != viewModel.recentTransactions.prefix(5).last?.id {
+                        Divider()
+                    }
+                }
+            }
+        }
+    }
+    
+    private func statusColor(_ status: TransactionStatus) -> Color {
+        switch status {
+        case .completed: return .green
+        case .pending, .processing: return .orange
+        case .failed: return .red
+        default: return .gray
+        }
+    }
+}
+
 struct RecentMpesaTransactionsView: View {
     let transactions: [MpesaTransaction]
     
@@ -336,37 +492,55 @@ struct RecentMpesaTransactionsView: View {
                 .font(.headline)
                 .padding(.horizontal)
             
-            ForEach(transactions) { transaction in
+            if transactions.isEmpty {
                 HStack {
-                    Image(systemName: iconForType(transaction.type))
-                        .foregroundColor(colorForStatus(transaction.status))
-                        .frame(width: 30)
-                    
-                    VStack(alignment: .leading) {
-                        Text(transaction.description)
-                            .font(.subheadline)
-                        Text(transaction.reference)
-                            .font(.caption2)
-                            .foregroundColor(.gray)
-                    }
-                    
                     Spacer()
-                    
-                    VStack(alignment: .trailing) {
-                        Text("KES \(transaction.amount, specifier: "%.2f")")
-                            .font(.subheadline)
-                            .fontWeight(.semibold)
-                        Text(transaction.timestamp.formatted(date: .abbreviated, time: .shortened))
-                            .font(.caption2)
+                    VStack(spacing: 10) {
+                        Image(systemName: "clock")
+                            .font(.largeTitle)
+                            .foregroundColor(.gray)
+                        Text("No recent transactions")
+                            .font(.caption)
                             .foregroundColor(.gray)
                     }
+                    Spacer()
                 }
-                .padding(.horizontal)
-                .padding(.vertical, 8)
-                
-                if transaction.id != transactions.last?.id {
-                    Divider()
-                        .padding(.leading)
+                .padding()
+            } else {
+                ForEach(transactions) { transaction in
+                    VStack {
+                        HStack {
+                            Image(systemName: iconForType(transaction.type))
+                                .foregroundColor(colorForStatus(transaction.status))
+                                .frame(width: 30)
+                            
+                            VStack(alignment: .leading) {
+                                Text(transaction.description)
+                                    .font(.subheadline)
+                                Text(transaction.reference)
+                                    .font(.caption2)
+                                    .foregroundColor(.gray)
+                            }
+                            
+                            Spacer()
+                            
+                            VStack(alignment: .trailing) {
+                                Text("KES \(transaction.amount, specifier: "%.2f")")
+                                    .font(.subheadline)
+                                    .fontWeight(.semibold)
+                                Text(transaction.timestamp.formatted(date: .abbreviated, time: .shortened))
+                                    .font(.caption2)
+                                    .foregroundColor(.gray)
+                            }
+                        }
+                        .padding(.horizontal)
+                        .padding(.vertical, 8)
+                        
+                        if transaction.id != transactions.last?.id {
+                            Divider()
+                                .padding(.leading)
+                        }
+                    }
                 }
             }
         }
@@ -378,7 +552,9 @@ struct RecentMpesaTransactionsView: View {
         switch type {
         case .withdrawal: return "arrow.up.circle"
         case .paybill: return "building.columns"
-        default: return "arrow.left.arrow.right"
+        case .deposit: return "arrow.down.circle"
+        case .transfer: return "arrow.left.arrow.right"
+        default: return "creditcard"
         }
     }
     
@@ -387,7 +563,7 @@ struct RecentMpesaTransactionsView: View {
         case .completed: return .green
         case .pending, .processing: return .orange
         case .failed: return .red
-        default: return .gray
+        case .cancelled: return .gray
         }
     }
 }

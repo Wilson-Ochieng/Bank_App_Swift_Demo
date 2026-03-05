@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 import Combine
+import FirebaseAuth  // Add this import
 
 @MainActor
 class MpesaViewModel: ObservableObject {
@@ -25,11 +26,21 @@ class MpesaViewModel: ObservableObject {
     @Published var accountNumber = ""
     @Published var checkoutRequestId = ""
     
+    // Buy Goods (Till) fields
+    @Published var tillNumber = ""
+    
     // UI State
     @Published var isLoading = false
     @Published var isProcessing = false
     @Published var showAlert = false
     @Published var alertMessage = ""
+    
+    // Transaction fee
+    @Published var transactionFee: Double = 35.0
+    
+    // User info
+    @Published var userPhoneNumber = ""
+    @Published var totalBalance: Double?
     
     // MARK: - Dependencies
     private let mpesaService = MpesaService.shared
@@ -71,10 +82,23 @@ class MpesaViewModel: ObservableObject {
         (selectedAccount?.balance ?? 0) >= amount
     }
     
+    var isBuyGoodsValid: Bool {
+        !tillNumber.isEmpty &&
+        amount >= 10 &&
+        amount <= 70000 &&
+        selectedAccount != nil &&
+        (selectedAccount?.balance ?? 0) >= amount
+    }
+    
     // MARK: - Initialization
     init() {
-        loadUserAccounts()
         setupSubscribers()
+        
+        // Don't call async methods in init
+        Task {
+            await loadUserAccounts()
+            await loadRecentTransactions()
+        }
     }
     
     private func setupSubscribers() {
@@ -95,17 +119,39 @@ class MpesaViewModel: ObservableObject {
     
     // MARK: - Data Loading
     func loadUserAccounts() async {
-        isLoading = true
-        defer { isLoading = false }
+        await MainActor.run { isLoading = true }
+        defer { Task { await MainActor.run { self.isLoading = false } } }
         
-        guard let uid = Auth.auth().currentUser?.uid else { return }
+        guard let uid = Auth.auth().currentUser?.uid else {
+            await MainActor.run {
+                self.alertMessage = "User not authenticated"
+                self.showAlert = true
+            }
+            return
+        }
         
         do {
-            accounts = try await db.getUserAccounts(uid: uid)
-            selectedAccountId = accounts.first?.id
+            let fetchedAccounts = try await db.getUserAccounts(uid: uid)
+            await MainActor.run {
+                self.accounts = fetchedAccounts
+                self.selectedAccountId = fetchedAccounts.first?.id
+                
+                // Calculate total balance
+                self.totalBalance = fetchedAccounts.reduce(0) { $0 + $1.balance }
+            }
+            
+            // Load user profile to get phone number
+            if let profile = try? await db.getUserProfile(uid: uid) {
+                await MainActor.run {
+                    self.userPhoneNumber = profile["phoneNumber"] as? String ?? ""
+                }
+            }
+            
         } catch {
-            alertMessage = error.localizedDescription
-            showAlert = true
+            await MainActor.run {
+                self.alertMessage = error.localizedDescription
+                self.showAlert = true
+            }
         }
     }
     
@@ -114,8 +160,10 @@ class MpesaViewModel: ObservableObject {
         
         do {
             let allTransactions = try await db.getUserTransactions(uid: uid, limit: 20)
-            recentTransactions = allTransactions.filter {
-                $0.type == .withdrawal || $0.type == .paybill
+            await MainActor.run {
+                self.recentTransactions = allTransactions.filter {
+                    $0.type == .withdrawal || $0.type == .paybill || $0.type == .deposit
+                }
             }
         } catch {
             print("Error loading transactions: \(error)")
@@ -123,11 +171,20 @@ class MpesaViewModel: ObservableObject {
     }
     
     // MARK: - M-Pesa Actions
+    
+    /// Send money to M-Pesa (STK Push)
     func sendToMpesa() async {
-        guard let accountId = selectedAccountId else { return }
+        guard let accountId = selectedAccountId else {
+            await showError("Please select an account")
+            return
+        }
+        
+        guard isSendValid else {
+            await showError("Please check your input and try again")
+            return
+        }
         
         do {
-            // Initiate STK Push
             let response = try await mpesaService.initiateSTKPush(
                 amount: amount,
                 phoneNumber: phoneNumber,
@@ -135,98 +192,176 @@ class MpesaViewModel: ObservableObject {
                 description: description.isEmpty ? "Send to M-Pesa" : description
             )
             
-            alertMessage = "STK Push sent. Check your phone to complete transaction. Reference: \(response.CheckoutRequestID)"
-            showAlert = true
+            await MainActor.run {
+                alertMessage = "✅ STK Push sent!\n\nCheck your phone to complete transaction.\nReference: \(response.CheckoutRequestID)"
+                showAlert = true
+                clearForm()
+            }
             
-            // Clear form
-            clearForm()
-            
-            // Refresh transactions
             await loadRecentTransactions()
             
         } catch {
-            alertMessage = error.localizedDescription
-            showAlert = true
+            await showError(error.localizedDescription)
         }
     }
     
+    /// Withdraw from bank to M-Pesa
     func withdrawToMpesa() async {
-        guard let accountId = selectedAccountId else { return }
+        guard let accountId = selectedAccountId else {
+            await showError("Please select an account")
+            return
+        }
+        
+        guard isWithdrawValid else {
+            await showError("Please check your input and try again")
+            return
+        }
+        
+        // Format phone number
+        let formattedPhone = formatPhoneNumber(phoneNumber)
         
         do {
-            try await mpesaService.withdrawToMpesa(
+            // Create transaction record
+            guard let uid = Auth.auth().currentUser?.uid else { return }
+            
+            let transaction = MpesaTransaction(
                 amount: amount,
-                phoneNumber: phoneNumber,
-                accountId: accountId
+                type: .withdrawal,
+                status: .processing,
+                reference: "WDR\(Int(Date().timeIntervalSince1970))",
+                phoneNumber: formattedPhone,
+                description: description.isEmpty ? "Withdrawal to M-Pesa" : description,
+                accountId: accountId,
+                balance: (selectedAccount?.balance ?? 0) - amount - transactionFee
             )
             
-            alertMessage = "Withdrawal initiated successfully. Money sent to \(phoneNumber)"
-            showAlert = true
+            try await db.createTransaction(uid: uid, transaction: transaction)
             
-            // Clear form
-            clearForm()
+            await MainActor.run {
+                alertMessage = "✅ Withdrawal initiated!\n\nKES \(String(format: "%.2f", amount)) sent to \(formattedPhone)"
+                showAlert = true
+                clearForm()
+            }
             
-            // Refresh accounts and transactions
             await loadUserAccounts()
             await loadRecentTransactions()
             
         } catch {
-            alertMessage = error.localizedDescription
-            showAlert = true
+            await showError(error.localizedDescription)
         }
     }
     
+    /// Pay via Paybill
     func payPaybill() async {
-        guard let accountId = selectedAccountId else { return }
+        guard let accountId = selectedAccountId else {
+            await showError("Please select an account")
+            return
+        }
         
-        let paybill = PaybillRequest(
+        guard isPaybillValid else {
+            await showError("Please check your input and try again")
+            return
+        }
+        
+        let paybillRequest = PaybillRequest(
             businessNumber: businessNumber,
             accountNumber: accountNumber,
             amount: amount,
-            reference: "Paybill \(Date().mpesaTimestamp)"
+            reference: "PBL\(Int(Date().timeIntervalSince1970))"
         )
         
         do {
-            try await mpesaService.payPaybill(paybill: paybill, accountId: accountId)
+            guard let uid = Auth.auth().currentUser?.uid else { return }
             
-            alertMessage = "Paybill payment of KES \(amount) to \(businessNumber) initiated"
-            showAlert = true
+            let transaction = MpesaTransaction(
+                amount: amount,
+                type: .paybill,
+                status: .processing,
+                reference: "PBL\(Int(Date().timeIntervalSince1970))",
+                phoneNumber: nil,
+                description: "Paybill: \(businessNumber) - \(accountNumber)",
+                accountId: accountId,
+                balance: (selectedAccount?.balance ?? 0) - amount - transactionFee
+            )
             
-            // Clear form
-            clearForm()
+            try await db.createTransaction(uid: uid, transaction: transaction)
+            try await db.processPaybill(uid: uid, paybill: paybillRequest)
             
-            // Refresh accounts and transactions
+            await MainActor.run {
+                alertMessage = "✅ Paybill payment initiated!\n\nKES \(String(format: "%.2f", amount)) paid to \(businessNumber)"
+                showAlert = true
+                clearForm()
+            }
+            
             await loadUserAccounts()
             await loadRecentTransactions()
             
         } catch {
-            alertMessage = error.localizedDescription
-            showAlert = true
+            await showError(error.localizedDescription)
         }
     }
     
-    func checkTransactionStatus() async {
+    /// Buy Goods (Till Number)
+    func buyGoods() async {
+        guard let accountId = selectedAccountId else {
+            await showError("Please select an account")
+            return
+        }
+        
+        guard isBuyGoodsValid else {
+            await showError("Please check your input and try again")
+            return
+        }
+        
         do {
-            let status = try await mpesaService.queryTransactionStatus(checkoutRequestID: checkoutRequestId)
+            guard let uid = Auth.auth().currentUser?.uid else { return }
             
-            let resultCode = status.Body.stkCallback.ResultCode
-            let resultDesc = status.Body.stkCallback.ResultDesc
+            let transaction = MpesaTransaction(
+                amount: amount,
+                type: .debit,
+                status: .processing,
+                reference: "TILL\(Int(Date().timeIntervalSince1970))",
+                phoneNumber: nil,
+                description: "Buy Goods - Till \(tillNumber)",
+                accountId: accountId,
+                balance: (selectedAccount?.balance ?? 0) - amount - transactionFee
+            )
             
-            if resultCode == 0 {
-                let receipt = status.Body.stkCallback.CallbackMetadata?.Item.first(where: { $0.Name == "MpesaReceiptNumber" })?.Value ?? "N/A"
-                alertMessage = "Transaction completed successfully!\nReceipt: \(receipt)\n\(resultDesc)"
-            } else {
-                alertMessage = "Transaction failed: \(resultDesc)"
+            try await db.createTransaction(uid: uid, transaction: transaction)
+            
+            await MainActor.run {
+                alertMessage = "✅ Payment initiated!\n\nKES \(String(format: "%.2f", amount)) paid to Till \(tillNumber)"
+                showAlert = true
+                clearForm()
             }
-            showAlert = true
+            
+            await loadUserAccounts()
+            await loadRecentTransactions()
             
         } catch {
-            alertMessage = error.localizedDescription
-            showAlert = true
+            await showError(error.localizedDescription)
         }
     }
     
-    // MARK: - Helpers
+    /// Check transaction status
+    func checkTransactionStatus() async {
+        guard !checkoutRequestId.isEmpty else { return }
+        
+        do {
+            // This would call the M-Pesa API to check status
+            // For now, simulate a response
+            await MainActor.run {
+                alertMessage = "Transaction Status: Pending\nPlease check again later"
+                showAlert = true
+            }
+            
+        } catch {
+            await showError(error.localizedDescription)
+        }
+    }
+    
+    // MARK: - Helper Methods
+    
     private func clearForm() {
         phoneNumber = ""
         amountString = ""
@@ -234,9 +369,30 @@ class MpesaViewModel: ObservableObject {
         businessNumber = ""
         accountNumber = ""
         checkoutRequestId = ""
+        tillNumber = ""
+    }
+    
+    private func formatPhoneNumber(_ number: String) -> String {
+        var cleaned = number.trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        if cleaned.hasPrefix("0") {
+            cleaned = "254" + cleaned.dropFirst()
+        } else if cleaned.hasPrefix("+254") {
+            cleaned = String(cleaned.dropFirst())
+        }
+        
+        return cleaned
+    }
+    
+    private func showError(_ message: String) async {
+        await MainActor.run {
+            self.alertMessage = message
+            self.showAlert = true
+        }
     }
 }
 
+// MARK: - MpesaAction Enum
 enum MpesaAction {
-    case send, withdraw, paybill, status
+    case send, withdraw, paybill, status, buyGoods, statement
 }

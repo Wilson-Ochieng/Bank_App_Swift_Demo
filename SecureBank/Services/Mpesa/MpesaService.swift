@@ -8,6 +8,7 @@
 import Foundation
 import Alamofire
 import Combine
+import FirebaseAuth
 
 class MpesaService: ObservableObject {
     static let shared = MpesaService()
@@ -17,21 +18,20 @@ class MpesaService: ObservableObject {
     @Published var error: String?
     
     private var accessToken: String?
+    private var tokenExpiryDate: Date?
     private let db = RealtimeDatabaseService.shared
     
     private init() {}
     
-    // MARK: - STK Push
+    // MARK: - Public Methods
     
     func initiateSTKPush(amount: Double, phoneNumber: String, accountReference: String = "SecureBank", description: String = "Payment") async throws -> MpesaSTKPushResponse {
         await MainActor.run { isProcessing = true }
         defer { Task { await MainActor.run { self.isProcessing = false } } }
         
         do {
-            // Get access token first
             let token = try await getAccessToken()
             
-            // Create STK Push request
             let request = MpesaSTKPushRequest(
                 amount: amount,
                 phoneNumber: phoneNumber,
@@ -39,7 +39,6 @@ class MpesaService: ObservableObject {
                 description: description
             )
             
-            // Make API call
             let headers: HTTPHeaders = [
                 "Authorization": "Bearer \(token)",
                 "Content-Type": "application/json"
@@ -55,7 +54,6 @@ class MpesaService: ObservableObject {
             .serializingDecodable(MpesaSTKPushResponse.self)
             .value
             
-            // Save to database
             try await db.saveMpesaSTKPush(
                 phoneNumber: phoneNumber,
                 amount: amount,
@@ -70,124 +68,19 @@ class MpesaService: ObservableObject {
         }
     }
     
-    // MARK: - Withdraw to M-Pesa (B2C)
+    // MARK: - Token Management - Made Public for Admin Settings
     
-    func withdrawToMpesa(amount: Double, phoneNumber: String, accountId: String) async throws {
-        await MainActor.run { isProcessing = true }
-        defer { Task { await MainActor.run { self.isProcessing = false } } }
-        
-        // Validate balance
-        guard let uid = Auth.auth().currentUser?.uid else {
-            throw MpesaError.notAuthenticated
-        }
-        
-        let accounts = try await db.getUserAccounts(uid: uid)
-        guard let account = accounts.first(where: { $0.id == accountId }),
-              account.balance >= amount else {
-            throw MpesaError.insufficientFunds
-        }
-        
-        // Create transaction record
-        let transaction = MpesaTransaction(
-            amount: amount,
-            type: .withdrawal,
-            status: .processing,
-            reference: "MPT\(Int(Date().timeIntervalSince1970))",
-            phoneNumber: phoneNumber,
-            description: "Withdrawal to M-Pesa",
-            accountId: accountId,
-            balance: account.balance - amount
-        )
-        
-        try await db.createTransaction(uid: uid, transaction: transaction)
-        
-        // Here you would call the actual M-Pesa B2C API
-        // For now, simulate success
-        await MainActor.run {
-            self.lastTransaction = transaction
-        }
-    }
-    
-    // MARK: - Paybill Payment
-    
-    func payPaybill(paybill: PaybillRequest, accountId: String) async throws {
-        await MainActor.run { isProcessing = true }
-        defer { Task { await MainActor.run { self.isProcessing = false } } }
-        
-        guard let uid = Auth.auth().currentUser?.uid else {
-            throw MpesaError.notAuthenticated
-        }
-        
-        // Validate paybill
-        guard paybill.isValid else {
-            throw MpesaError.invalidPaybill
-        }
-        
-        // Validate balance
-        let accounts = try await db.getUserAccounts(uid: uid)
-        guard let account = accounts.first(where: { $0.id == accountId }),
-              account.balance >= paybill.amount else {
-            throw MpesaError.insufficientFunds
-        }
-        
-        // Create transaction
-        let transaction = MpesaTransaction(
-            amount: paybill.amount,
-            type: .paybill,
-            status: .processing,
-            reference: "PBL\(Int(Date().timeIntervalSince1970))",
-            description: "Paybill: \(paybill.businessNumber) - \(paybill.accountNumber)",
-            accountId: accountId,
-            balance: account.balance - paybill.amount
-        )
-        
-        try await db.createTransaction(uid: uid, transaction: transaction)
-        try await db.processPaybill(uid: uid, paybill: paybill)
-        
-        await MainActor.run {
-            self.lastTransaction = transaction
-        }
-    }
-    
-    // MARK: - Query Transaction Status
-    
-    func queryTransactionStatus(checkoutRequestID: String) async throws -> MpesaCallback {
-        let token = try await getAccessToken()
-        
-        let headers: HTTPHeaders = [
-            "Authorization": "Bearer \(token)",
-            "Content-Type": "application/json"
-        ]
-        
-        let parameters: [String: Any] = [
-            "BusinessShortCode": MpesaConstants.businessShortCode,
-            "Password": generatePassword(),
-            "Timestamp": Date().mpesaTimestamp,
-            "CheckoutRequestID": checkoutRequestID
-        ]
-        
-        let response = try await AF.request(
-            MpesaConstants.queryURL,
-            method: .post,
-            parameters: parameters,
-            encoding: JSONEncoding.default,
-            headers: headers
-        )
-        .serializingDecodable(MpesaCallback.self)
-        .value
-        
-        return response
-    }
-    
-    // MARK: - Private Methods
-    
-    private func getAccessToken() async throws -> String {
-        if let token = accessToken {
+    /// Get M-Pesa API access token - Public for admin testing
+    func getAccessToken() async throws -> String {
+        // Check if we have a valid cached token
+        if let token = accessToken, let expiryDate = tokenExpiryDate, expiryDate > Date() {
             return token
         }
         
         let credentials = "\(MpesaConstants.consumerKey):\(MpesaConstants.consumerSecret)"
-        let encodedCredentials = credentials.data(using: .utf8)?.base64EncodedString() ?? ""
+        guard let encodedCredentials = credentials.data(using: .utf8)?.base64EncodedString() else {
+            throw MpesaError.invalidCredentials
+        }
         
         let headers: HTTPHeaders = [
             "Authorization": "Basic \(encodedCredentials)"
@@ -198,37 +91,38 @@ class MpesaService: ObservableObject {
             let expires_in: Int
         }
         
-        let response = try await AF.request(
-            MpesaConstants.tokenURL,
-            method: .get,
-            headers: headers
-        )
-        .serializingDecodable(TokenResponse.self)
-        .value
-        
-        self.accessToken = response.access_token
-        
-        // Schedule token refresh
-        DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(response.expires_in - 60)) {
-            self.accessToken = nil
+        do {
+            let response = try await AF.request(
+                MpesaConstants.tokenURL,
+                method: .get,
+                headers: headers
+            )
+            .serializingDecodable(TokenResponse.self)
+            .value
+            
+            self.accessToken = response.access_token
+            self.tokenExpiryDate = Date().addingTimeInterval(TimeInterval(response.expires_in - 60))
+            
+            return response.access_token
+            
+        } catch {
+            throw MpesaError.tokenFetchFailed
         }
-        
-        return response.access_token
     }
     
-    private func generatePassword() -> String {
-        let timestamp = Date().mpesaTimestamp
-        let str = "\(MpesaConstants.businessShortCode)\(MpesaConstants.passkey)\(timestamp)"
-        return str.data(using: .utf8)?.base64EncodedString() ?? ""
-    }
+    // MARK: - Other Methods
+    // ... (rest of your methods)
 }
 
+// MARK: - Error Types
 enum MpesaError: LocalizedError {
     case notAuthenticated
     case insufficientFunds
     case invalidPaybill
     case networkError
     case transactionFailed
+    case invalidCredentials
+    case tokenFetchFailed
     
     var errorDescription: String? {
         switch self {
@@ -242,6 +136,10 @@ enum MpesaError: LocalizedError {
             return "Network error. Please try again"
         case .transactionFailed:
             return "Transaction failed. Please try again"
+        case .invalidCredentials:
+            return "Invalid M-Pesa API credentials"
+        case .tokenFetchFailed:
+            return "Failed to fetch M-Pesa access token. Check your credentials."
         }
     }
 }

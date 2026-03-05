@@ -15,6 +15,14 @@
 		63DB674E2F54838100358913 /* MpesaService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DB674D2F54838100358913 /* MpesaService.swift */; };
 		63DB67522F54840200358913 /* MpesaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DB67512F54840200358913 /* MpesaView.swift */; };
 		63DB67552F5484E700358913 /* MpesaViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DB67542F5484E700358913 /* MpesaViewModel.swift */; };
+		63DB67582F5486D100358913 /* KenyanCurrencyFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DB67572F5486D100358913 /* KenyanCurrencyFormatter.swift */; };
+		63DB675C2F54875700358913 /* AdminDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DB675B2F54875700358913 /* AdminDashboardView.swift */; };
+		63DB675F2F548B1C00358913 /* AdminViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DB675E2F548B1C00358913 /* AdminViewModel.swift */; };
+		63DB67612F548E7400358913 /* MpesaSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DB67602F548E7400358913 /* MpesaSettingsView.swift */; };
+		63DB67632F548F2000358913 /* TransactionLogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DB67622F548F2000358913 /* TransactionLogsView.swift */; };
+		63DB67652F548F5300358913 /* ExchangeRatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DB67642F548F5300358913 /* ExchangeRatesView.swift */; };
+		63DB67672F548FA500358913 /* UserManagementRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DB67662F548FA500358913 /* UserManagementRow.swift */; };
+		63DB676B2F549AD500358913 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 63DB676A2F549AD500358913 /* FirebaseFirestore */; };
 		63F2B52D2F53F9F400C9BBBD /* SecureBankApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F2B52C2F53F9F400C9BBBD /* SecureBankApp.swift */; };
 		63F2B52F2F53F9F400C9BBBD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F2B52E2F53F9F400C9BBBD /* ContentView.swift */; };
 		63F2B5312F53F9F700C9BBBD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 63F2B5302F53F9F700C9BBBD /* Assets.xcassets */; };
@@ -78,6 +86,13 @@
 		63DB674D2F54838100358913 /* MpesaService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MpesaService.swift; sourceTree = "<group>"; };
 		63DB67512F54840200358913 /* MpesaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MpesaView.swift; sourceTree = "<group>"; };
 		63DB67542F5484E700358913 /* MpesaViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MpesaViewModel.swift; sourceTree = "<group>"; };
+		63DB67572F5486D100358913 /* KenyanCurrencyFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KenyanCurrencyFormatter.swift; sourceTree = "<group>"; };
+		63DB675B2F54875700358913 /* AdminDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminDashboardView.swift; sourceTree = "<group>"; };
+		63DB675E2F548B1C00358913 /* AdminViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminViewModel.swift; sourceTree = "<group>"; };
+		63DB67602F548E7400358913 /* MpesaSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MpesaSettingsView.swift; sourceTree = "<group>"; };
+		63DB67622F548F2000358913 /* TransactionLogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionLogsView.swift; sourceTree = "<group>"; };
+		63DB67642F548F5300358913 /* ExchangeRatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeRatesView.swift; sourceTree = "<group>"; };
+		63DB67662F548FA500358913 /* UserManagementRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserManagementRow.swift; sourceTree = "<group>"; };
 		63F2B5292F53F9F400C9BBBD /* SecureBank.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SecureBank.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		63F2B52C2F53F9F400C9BBBD /* SecureBankApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureBankApp.swift; sourceTree = "<group>"; };
 		63F2B52E2F53F9F400C9BBBD /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -121,6 +136,7 @@
 				63DB67492F54827700358913 /* Alamofire in Frameworks */,
 				63F2B5632F541A6600C9BBBD /* FirebaseAnalyticsSwift in Frameworks */,
 				63F2B55F2F541A6600C9BBBD /* FirebaseAnalytics in Frameworks */,
+				63DB676B2F549AD500358913 /* FirebaseFirestore in Frameworks */,
 				63F2B5612F541A6600C9BBBD /* FirebaseAnalyticsOnDeviceConversion in Frameworks */,
 				63F2B5672F541A6600C9BBBD /* FirebaseAppCheck in Frameworks */,
 				63F2B5652F541A6600C9BBBD /* FirebaseAnalyticsWithoutAdIdSupport in Frameworks */,
@@ -186,6 +202,43 @@
 			isa = PBXGroup;
 			children = (
 				63DB67542F5484E700358913 /* MpesaViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		63DB67562F5486A900358913 /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				63DB67572F5486D100358913 /* KenyanCurrencyFormatter.swift */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
+		63DB67592F54872800358913 /* Admin */ = {
+			isa = PBXGroup;
+			children = (
+				63DB675D2F548AEA00358913 /* ViewModels */,
+				63DB675A2F54873B00358913 /* Views */,
+			);
+			path = Admin;
+			sourceTree = "<group>";
+		};
+		63DB675A2F54873B00358913 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				63DB675B2F54875700358913 /* AdminDashboardView.swift */,
+				63DB67602F548E7400358913 /* MpesaSettingsView.swift */,
+				63DB67622F548F2000358913 /* TransactionLogsView.swift */,
+				63DB67642F548F5300358913 /* ExchangeRatesView.swift */,
+				63DB67662F548FA500358913 /* UserManagementRow.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		63DB675D2F548AEA00358913 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				63DB675E2F548B1C00358913 /* AdminViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -278,6 +331,7 @@
 		63F2B5782F54257B00C9BBBD /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				63DB67592F54872800358913 /* Admin */,
 				63DB674F2F5483D100358913 /* Transfers */,
 				63F2B5942F542A2200C9BBBD /* Accounts */,
 				63F2B5822F5426F900C9BBBD /* Dashboard */,
@@ -379,6 +433,7 @@
 		63F2B59E2F542CCF00C9BBBD /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				63DB67562F5486A900358913 /* Helpers */,
 				63F2B59F2F542D2B00C9BBBD /* Extensions */,
 			);
 			path = Utilities;
@@ -426,6 +481,7 @@
 				63F2B5A72F54337D00C9BBBD /* FirebaseAuth */,
 				63DB67432F547F8E00358913 /* FirebaseDatabase */,
 				63DB67482F54827700358913 /* Alamofire */,
+				63DB676A2F549AD500358913 /* FirebaseFirestore */,
 			);
 			productName = SecureBank;
 			productReference = 63F2B5292F53F9F400C9BBBD /* SecureBank.app */;
@@ -546,12 +602,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				63DB67632F548F2000358913 /* TransactionLogsView.swift in Sources */,
 				63DB67462F54803D00358913 /* FirebaseRoles.swift in Sources */,
 				63DB674C2F54832E00358913 /* MpesaModels.swift in Sources */,
 				63F2B5922F54299E00C9BBBD /* RecentTransactionsView.swift in Sources */,
 				63F2B5732F5423E600C9BBBD /* CustomTextField.swift in Sources */,
 				63F2B5702F54236700C9BBBD /* BiometricAuthService.swift in Sources */,
 				63F2B5362F53F9F700C9BBBD /* Persistence.swift in Sources */,
+				63DB67652F548F5300358913 /* ExchangeRatesView.swift in Sources */,
 				63F2B58C2F54287100C9BBBD /* HomeView.swift in Sources */,
 				63DB67522F54840200358913 /* MpesaView.swift in Sources */,
 				63F2B52F2F53F9F400C9BBBD /* ContentView.swift in Sources */,
@@ -564,18 +622,23 @@
 				63F2B56E2F5422E400C9BBBD /* AuthenticationService.swift in Sources */,
 				63F2B57C2F5425DB00C9BBBD /* LoginView.swift in Sources */,
 				63F2B57E2F54263D00C9BBBD /* SignupView.swift in Sources */,
+				63DB67672F548FA500358913 /* UserManagementRow.swift in Sources */,
+				63DB675F2F548B1C00358913 /* AdminViewModel.swift in Sources */,
 				63F2B58E2F5428D300C9BBBD /* BalanceCard.swift in Sources */,
 				63F2B59A2F542B5300C9BBBD /* AccountModel.swift in Sources */,
 				63F2B5852F54273900C9BBBD /* DashboardView.swift in Sources */,
 				63DB674E2F54838100358913 /* MpesaService.swift in Sources */,
 				63F2B5902F54295800C9BBBD /* QuickActionsView.swift in Sources */,
 				63DB67552F5484E700358913 /* MpesaViewModel.swift in Sources */,
+				63DB67582F5486D100358913 /* KenyanCurrencyFormatter.swift in Sources */,
 				63F2B5772F54250500C9BBBD /* LoadingView.swift in Sources */,
 				63F2B5AA2F5435F300C9BBBD /* LoginViewModel.swift in Sources */,
 				63F2B59D2F542C3900C9BBBD /* AccountsViewModel.swift in Sources */,
 				63F2B5A12F542D5700C9BBBD /* Double+Extensions.swift in Sources */,
 				63F2B5882F5427FD00C9BBBD /* DashboardViewModel.swift in Sources */,
 				63DB67422F547D3C00358913 /* RealtimeDatabaseService.swift in Sources */,
+				63DB67612F548E7400358913 /* MpesaSettingsView.swift in Sources */,
+				63DB675C2F54875700358913 /* AdminDashboardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -924,6 +987,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 63DB67472F54827700358913 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		63DB676A2F549AD500358913 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 63F2B55D2F541A6400C9BBBD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
 		};
 		63F2B55E2F541A6600C9BBBD /* FirebaseAnalytics */ = {
 			isa = XCSwiftPackageProductDependency;
